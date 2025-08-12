@@ -1,16 +1,43 @@
+import { useState } from "react"
+import { useSelector } from "react-redux"
 
 function Login() {
+    const [creds, setCreds] = useState({ email: "", pass: "" })
+    const handleInputs = (e) => setCreds({ ...creds, [e.target.name]: e.target.value })
+    const users = useSelector((state) => state.tasks.userList)
+    const handleLogin = () => {
+        try {
+            const userInd = users.findIndex((user) => user.email === creds.email)
+            if(userInd > -1 && users[userInd].password === creds.pass)
+            {
+                const user = users[userInd]
+                sessionStorage.setItem("authToken", user.id) /////////////////// Need to do this with JWT
+                window.location.reload(true); // (true)Reloads the page from the server (ignoring the cache).
+            }
+            else
+            {
+                alert("Wrong Password or Email or Both !")
+            }
+
+        } catch (error) {
+            alert(error)
+
+        } finally {
+            setCreds({ email: "", pass: "" })
+        }
+    }
+
     return (
         <>
             <div className="form-group my-2">
                 <label htmlFor="loginInputEmail">Email address</label>
-                <input type="email" className="form-control" id="loginInputEmail" aria-describedby="emailHelp" placeholder="Enter email" />
+                <input name="email" onChange={handleInputs} value={creds.email} type="email" className="form-control" id="loginInputEmail" aria-describedby="emailHelp" placeholder="Enter email" />
             </div>
             <div className="form-group my-2">
                 <label htmlFor="loginInputPassword">Password</label>
-                <input type="password" className="form-control" id="loginInputPassword" placeholder="Password" />
+                <input name="pass" onChange={handleInputs} value={creds.pass} type="password" className="form-control" id="loginInputPassword" placeholder="Password" />
             </div>
-            <button type="submit" className="btn btn-primary my-2">Submit</button>
+            <button onClick={handleLogin} type="submit" className="btn btn-primary my-2">Submit</button>
         </>
     )
 }
