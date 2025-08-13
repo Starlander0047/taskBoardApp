@@ -14,7 +14,7 @@ function Signup() {
                 name: creds.userName,
                 email: creds.email,
                 password: creds.pass,
-                tasks: [{taskID:1, title:"task1", status:"todo", value:"my name is asad ali"},{taskID:2, title:"task2", status:"In-Progress", value:"my name is moahammad asad ali"},{taskID:3, title:"task3", status:"todo", value:"my name is asad ali"},{taskID:4, title:"task4", status:"todo", value:"my name is asad ali"}]
+                tasks: []
             }
             dispatch(addUser(user))
             window.location.reload(true); // (true)Reloads the page from the server (ignoring the cache).

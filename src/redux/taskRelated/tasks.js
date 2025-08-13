@@ -4,7 +4,7 @@ const lsKey = "userList"
 // Setting initial value from local storage of browser
 const initialState = {
     userList: [],
-    id: 0
+    id: 0,
 }
 let ret = localStorage.getItem(lsKey)
 if(!!ret)
@@ -14,6 +14,12 @@ if(!!ret)
     initialState.id = ret.id
 }
 
+function getUserInd(state)
+{
+    const userID = parseInt(sessionStorage.getItem("authToken"))
+    const userInd = state.userList.findIndex(user => user.id === userID)
+    return userInd
+}
 
 export const tasksSlice = createSlice({
     name: "tasks",
@@ -27,10 +33,30 @@ export const tasksSlice = createSlice({
             user.id = userID
             state.userList.push(user)
             localStorage.setItem(lsKey, JSON.stringify(state))
+        },
+        addTask: (state, action) =>{
+            const userInd = getUserInd(state);
+            state.userList[userInd].tasks.push(action.payload)
+            localStorage.setItem(lsKey, JSON.stringify(state))
+        },
+        deleteTask: (state, action) =>{
+            const userInd = getUserInd(state);
+            state.userList[userInd].tasks.splice(action.payload, 1)
+            localStorage.setItem(lsKey, JSON.stringify(state))
+        },
+        editTask: (state, action) =>{
+            const newTitle = action.payload.title
+            const newValue = action.payload.value
+            const taskInd = action.payload.taskInd
+
+            const userInd = getUserInd(state);
+            state.userList[userInd].tasks[taskInd].title = newTitle
+            state.userList[userInd].tasks[taskInd].value = newValue
+            localStorage.setItem(lsKey, JSON.stringify(state))
         }
     }
 })
 
-export const {addUser} = tasksSlice.actions
+export const {addUser, addTask, deleteTask, editTask} = tasksSlice.actions
 
 export default tasksSlice.reducer

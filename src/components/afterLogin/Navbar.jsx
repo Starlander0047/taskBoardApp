@@ -1,10 +1,14 @@
 import {Link} from 'react-router-dom'
 
 function Navbar() {
+    const handleLogout = () => {
+        sessionStorage.clear('authToken')
+        window.location.reload()
+    }
     return (
         <nav className="navbar navbar-expand-lg bg-body-tertiary">
             <div className="container-fluid">
-                <a className="navbar-brand" href="#">Navbar</a>
+                <Link to='/' className="navbar-brand">TaskBoard</Link>
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                         <li className="nav-item">
@@ -14,6 +18,7 @@ function Navbar() {
                             <Link to="/metric" className="nav-link" aria-current="page">Metrics</Link>
                         </li>   
                     </ul>
+                    <button onClick={handleLogout} className="btn btn-info">Logout</button>
                 </div>
             </div>
         </nav>
