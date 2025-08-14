@@ -1,0 +1,19 @@
+// This shows you the data that is stored in localStorage
+
+const users = {
+    userId: 0, //This keeps on incementing and gets assigned to new user
+    userList: [{ "user1"}, { "user2"}, {
+        id: 0,
+        name: "Star",
+        email: "star@gmail.com",
+        password: "hidden",
+        tasks: [{"task1"}, {"task2"}, {
+            title: "Task-1",
+            value: "whatever",
+            status: "todo",
+            assigned: ["p1", "p2"]
+        }]
+    }]
+}
+
+userList

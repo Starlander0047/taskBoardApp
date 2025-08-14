@@ -6,6 +6,7 @@ import withAuth from './components/HOC/withAuth'
 function App() {
   const AccountAuth = withAuth(Account)
   return (
+    // Render with help of with auth
     <AccountAuth/>
     )
 }
