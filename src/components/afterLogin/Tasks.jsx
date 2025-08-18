@@ -3,12 +3,10 @@ import { useSelector } from "react-redux"
 import { useDispatch } from "react-redux"
 import { deleteTask } from "../../redux/taskRelated/tasks"
 import { useRef, useState } from "react"
-import { editTask } from "../../redux/taskRelated/tasks"
-import Edittask from "./Edittask"
 import withAction from "../HOC/withAction"
+import { setTaskInd } from "../../redux/taskRelated/taskInd"
 
 function tasks() {
-    const [taskInd, setTaskInd] = useState(null)
     const [taskAction, setTaskAction] = useState("none")
     const editModalOpenRef = useRef(null)
     const editModalCloseRef = useRef(null)
@@ -17,10 +15,12 @@ function tasks() {
     const userID = parseInt(sessionStorage.getItem('authToken'))
     const userInd = users.findIndex(user => user.id === userID)
     const user = users[userInd]
+    const tasks = user.tasks
+
     // Delete
     const handleDelete = (taskInd) => {
+        dispatch(setTaskInd(taskInd))
         setTaskAction("Delete")
-        setTaskInd(taskInd)
         try {
             dispatch(deleteTask(taskInd))
         } catch (error) {
@@ -28,30 +28,62 @@ function tasks() {
         }
         finally {
             setTaskAction("none")
+            dispatch(setTaskInd(-1))
         }
     }
     // Edit
     const handleEdit = (taskInd) => {
+        dispatch(setTaskInd(taskInd))
         setTaskAction("edittask")
-        setTaskInd(taskInd)
         editModalOpenRef.current.click()
-        // setEditForm({ ...editForm, title: user.tasks[taskInd].title, value: user.tasks[taskInd].value, taskInd })
     }
     const handleAssign = (taskInd) => {
+        dispatch(setTaskInd(taskInd))
         setTaskAction("editassign")
-        setTaskInd(taskInd)
         editModalOpenRef.current.click()
     }
     const handleStatus = (taskInd) => {
+        dispatch(setTaskInd(taskInd))
         setTaskAction("editstatus")
-        setTaskInd(taskInd)
         editModalOpenRef.current.click()
     }
+    // Filter starts
+    const [filterForm, setFilterForm] = useState({ statusFilter: "", assignToFilter: "" })
+    const handleFilter = (e) => setFilterForm({ ...filterForm, [e.target.name]: e.target.value })
+    let filteredTasks = []
+    try {
+        const statusRegex = new RegExp(filterForm.statusFilter, "i")
+        const assignToRegex = new RegExp(filterForm.assignToFilter, "i")
+        filteredTasks = tasks.filter(task => {
+            const t = task.assigned.join("  ")
+            return !!t.match(assignToRegex) && !!task.status.match(statusRegex)
+        })
+    } catch (error) {
+        alert("Invalid Filter or Other Issue")
+        setFilterForm({ statusFilter: "", assignToFilter: "" })
+    }
+
+    let hideOperations = false // So that no can perform any operations as it will lead wrong updation of tasks because instead of taskID we are using TaskInd for any operations
+    if (filteredTasks.length !== tasks.length) hideOperations = true
+    // Filter Ends
+
     return (
         <>
             {/* For Search */}
-            <div className="search">
-
+            <div className="container row my-4">
+                <h3>Apply Task Filters:</h3>
+                <div className="container d-flex">
+                    <div className="container">
+                        <div className="form-group">
+                            <input type="text" className="form-control" id="searchByStatus" aria-describedby="searchByStatusHelp" placeholder="Enter Status Filter" name="statusFilter" value={filterForm.statusFilter} onChange={handleFilter} />
+                        </div>
+                    </div>
+                    <div className="container">
+                        <div className="form-group">
+                            <input type="text" className="form-control" id="searchByAssigned" aria-describedby="searchByAssignedHelp" placeholder="Enter Assigned-To Filter" name="assignToFilter" value={filterForm.assignToFilter} onChange={handleFilter} />
+                        </div>
+                    </div>
+                </div>
             </div>
             {/* Task Modal */}
             <div className="container">
@@ -70,7 +102,7 @@ function tasks() {
                                 </div>
                                 <div className="modal-body">
                                     {/* Any type of form will render here */}
-                                    {withAction(taskAction, taskInd, editModalCloseRef)}
+                                    {withAction(taskAction, editModalCloseRef)}
 
                                 </div>
                                 <div className="modal-footer">
@@ -83,10 +115,10 @@ function tasks() {
             </div>
             {/* For Tasks */}
             <div className="container row">
-                <h3>Tasks:</h3>
-                {user.tasks.length === 0 && <p style={{ color: "red", textAlign: "center" }}>*No Tasks To Display</p>}
+                <h3>Your Tasks:</h3>
+                {tasks.length === 0 && <p style={{ color: "red", textAlign: "center" }}>*No Tasks To Display</p>}
 
-                {user.tasks.map((task, ind, arr) => <Task task={task} taskInd={ind} handleDelete={handleDelete} handleEdit={handleEdit} handleAssign={handleAssign} handleStatus={handleStatus} key={ind} />)}
+                {filteredTasks.map((task, ind, arr) => <Task task={task} taskInd={ind} handleDelete={handleDelete} handleEdit={handleEdit} handleAssign={handleAssign} handleStatus={handleStatus} hideOperations={hideOperations} key={ind} />)}
             </div>
         </>
     )

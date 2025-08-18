@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { editTask } from '../../redux/taskRelated/tasks';
 
 function Edittask(props) {
-    const { taskInd, editModalCloseRef } = props
+    const {editModalCloseRef } = props
+    const taskInd = useSelector(state => state.taskInd.value)
 
     const users = useSelector(state => state.tasks.userList)
     const userID = parseInt(sessionStorage.getItem('authToken'))
@@ -14,6 +15,9 @@ function Edittask(props) {
     const dispatch = useDispatch();
     const [editForm, setEditForm] = useState({ title: task.title, value: task.value })
     const handleInputs = (e) => setEditForm({ ...editForm, [e.target.name]: e.target.value })
+    useEffect(() => {
+        setEditForm({ title: task.title, value: task.value });
+    }, [taskInd])
     const handleEdit = () => {
         try {
             dispatch(editTask({ ...editForm, taskInd }))

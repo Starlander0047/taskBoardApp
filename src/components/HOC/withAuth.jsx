@@ -1,13 +1,14 @@
 import Landing from "../beforeLogin/Landing"
+import { useSelector } from "react-redux"
 
 
 function withAuth(Component)
 {
+  const auth = useSelector(state => state.auth.value)
   return(
     function(props)
     {
-        const token = sessionStorage.getItem("authToken")
-        if(!!token)
+        if(auth)
         {
             return <Component {...props}/>
         }

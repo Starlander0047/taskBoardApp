@@ -1,7 +1,9 @@
 import { useState } from "react"
-import { useSelector } from "react-redux"
+import { useSelector, useDispatch } from "react-redux"
+import { setAuth } from "../../redux/auth/auth"
 
 function Login() {
+    const dispatch = useDispatch()
     const [creds, setCreds] = useState({ email: "", pass: "" })
     const handleInputs = (e) => setCreds({ ...creds, [e.target.name]: e.target.value })
     const users = useSelector((state) => state.tasks.userList)
@@ -12,7 +14,7 @@ function Login() {
             {
                 const user = users[userInd]
                 sessionStorage.setItem("authToken", user.id) /////////////////// Need to do this with JWT
-                window.location.reload(true); // (true)Reloads the page from the server (ignoring the cache).
+                dispatch(setAuth())
             }
             else
             {
