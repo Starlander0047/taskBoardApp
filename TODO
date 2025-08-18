@@ -1,12 +1,6 @@
 Password and conf Pass match in signup form
 other form essentials
-while signup check if that email is already existing
 
-Use JWT for auth
 
-open account directly after sign in
-
-Try to remove task ID from tasks
 
 Know the reaso for edit button left shift
-ARIA hidden warning i edit case

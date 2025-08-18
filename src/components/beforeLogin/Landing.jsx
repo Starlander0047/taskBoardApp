@@ -1,8 +1,11 @@
-import Login from "./login"
-import Signup from "./signup"
+import Login from "./Login"
+import Signup from "./Signup"
 
 
 function Landing() {
+
+  if (!localStorage.getItem("users")) localStorage.setItem("users", JSON.stringify([]))
+
   return (
     <div>
       <div className="container text-center my-2" >

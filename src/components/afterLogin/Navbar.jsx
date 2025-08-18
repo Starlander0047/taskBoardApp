@@ -1,13 +1,12 @@
 import {Link} from 'react-router-dom'
 import { useDispatch } from 'react-redux'
-import { removeAuth} from '../../redux/auth/auth'
+import { removeAuth} from '../../redux/authRelated/auth'
 
 function Navbar() {
+    
     const dispatch = useDispatch()
-    const handleLogout = () => {
-        sessionStorage.clear('authToken')
-        dispatch(removeAuth())
-    }
+    const handleLogout = () =>  dispatch(removeAuth())
+
     return (
         <nav className="navbar navbar-expand-lg bg-body-tertiary">
             <div className="container-fluid">

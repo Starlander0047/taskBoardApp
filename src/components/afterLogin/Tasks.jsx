@@ -1,71 +1,10 @@
 import Task from "./Task"
-import { useSelector } from "react-redux"
-import { useDispatch } from "react-redux"
-import { deleteTask } from "../../redux/taskRelated/tasks"
-import { useRef, useState } from "react"
 import withAction from "../HOC/withAction"
-import { setTaskInd } from "../../redux/taskRelated/taskInd"
+import useTasks from "../../customHooks/useTasks"
 
 function tasks() {
-    const [taskAction, setTaskAction] = useState("none")
-    const editModalOpenRef = useRef(null)
-    const editModalCloseRef = useRef(null)
-    const dispatch = useDispatch()
-    const users = useSelector(state => state.tasks.userList)
-    const userID = parseInt(sessionStorage.getItem('authToken'))
-    const userInd = users.findIndex(user => user.id === userID)
-    const user = users[userInd]
-    const tasks = user.tasks
-
-    // Delete
-    const handleDelete = (taskInd) => {
-        dispatch(setTaskInd(taskInd))
-        setTaskAction("Delete")
-        try {
-            dispatch(deleteTask(taskInd))
-        } catch (error) {
-            console.log(error)
-        }
-        finally {
-            setTaskAction("none")
-            dispatch(setTaskInd(-1))
-        }
-    }
-    // Edit
-    const handleEdit = (taskInd) => {
-        dispatch(setTaskInd(taskInd))
-        setTaskAction("edittask")
-        editModalOpenRef.current.click()
-    }
-    const handleAssign = (taskInd) => {
-        dispatch(setTaskInd(taskInd))
-        setTaskAction("editassign")
-        editModalOpenRef.current.click()
-    }
-    const handleStatus = (taskInd) => {
-        dispatch(setTaskInd(taskInd))
-        setTaskAction("editstatus")
-        editModalOpenRef.current.click()
-    }
-    // Filter starts
-    const [filterForm, setFilterForm] = useState({ statusFilter: "", assignToFilter: "" })
-    const handleFilter = (e) => setFilterForm({ ...filterForm, [e.target.name]: e.target.value })
-    let filteredTasks = []
-    try {
-        const statusRegex = new RegExp(filterForm.statusFilter, "i")
-        const assignToRegex = new RegExp(filterForm.assignToFilter, "i")
-        filteredTasks = tasks.filter(task => {
-            const t = task.assigned.join("  ")
-            return !!t.match(assignToRegex) && !!task.status.match(statusRegex)
-        })
-    } catch (error) {
-        alert("Invalid Filter or Other Issue")
-        setFilterForm({ statusFilter: "", assignToFilter: "" })
-    }
-
-    let hideOperations = false // So that no can perform any operations as it will lead wrong updation of tasks because instead of taskID we are using TaskInd for any operations
-    if (filteredTasks.length !== tasks.length) hideOperations = true
-    // Filter Ends
+    
+    const { editModalOpenRef, editModalCloseRef, taskAction, hideOperations, filteredTasks, filterForm, handleFilter, handleDelete, handleEdit, handleAssign, handleStatus } = useTasks()
 
     return (
         <>
@@ -116,7 +55,7 @@ function tasks() {
             {/* For Tasks */}
             <div className="container row">
                 <h3>Your Tasks:</h3>
-                {tasks.length === 0 && <p style={{ color: "red", textAlign: "center" }}>*No Tasks To Display</p>}
+                {filteredTasks.length === 0 && <p style={{ color: "red", textAlign: "center" }}>*No Tasks To Display</p>}
 
                 {filteredTasks.map((task, ind, arr) => <Task task={task} taskInd={ind} handleDelete={handleDelete} handleEdit={handleEdit} handleAssign={handleAssign} handleStatus={handleStatus} hideOperations={hideOperations} key={ind} />)}
             </div>

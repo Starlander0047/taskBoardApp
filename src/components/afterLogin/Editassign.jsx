@@ -1,38 +1,10 @@
+import useEditassign from "../../customHooks/useEditassign"
 import Assignbox from "./Assignbox"
-import { useDispatch } from "react-redux"
-import { assignTask } from "../../redux/taskRelated/tasks"
-import { useSelector } from "react-redux"
 
 function Editassign(props) {
+
+    const { names, assigned, getAssigned, handleEdit } = useEditassign(props)
     
-    const dispatch = useDispatch()
-    const taskInd = useSelector(state => state.taskInd.value)
-    const users = useSelector(state => state.tasks.userList)
-    const userID = parseInt(sessionStorage.getItem('authToken'))
-    const userInd = users.findIndex(user => user.id === userID)
-    const user = users[userInd]
-    const task = user.tasks[taskInd]
-    const assigned = [...task.assigned]
-
-    const {editModalCloseRef} = props
-
-    const names = ["Asad", "Umar", "Emmanuel", "Nitin", "Piyush", "Shahid"]
-    const getAssigned = (box) => {
-        if (box.status) assigned.push(box.name) 
-        else {
-            const ind = assigned.findIndex(name => name === box.name)
-            assigned.splice(ind, 1)
-        }
-    }
-    const handleEdit = () => {
-        try {
-            dispatch(assignTask({names: assigned, taskInd: taskInd}))
-        } catch (error) {
-            console.log(error)
-        } finally{
-            editModalCloseRef.current.click()
-        }
-    }
     return (
         <div className="container row">
             {names.map((name, ind, arr) => {

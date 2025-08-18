@@ -1,33 +1,8 @@
-import { useState } from "react"
-import { useSelector, useDispatch } from "react-redux"
-import { setAuth } from "../../redux/auth/auth"
+import useLogin from "../../customHooks/useLogin"
 
 function Login() {
-    const dispatch = useDispatch()
-    const [creds, setCreds] = useState({ email: "", pass: "" })
-    const handleInputs = (e) => setCreds({ ...creds, [e.target.name]: e.target.value })
-    const users = useSelector((state) => state.tasks.userList)
-    const handleLogin = () => {
-        try {
-            const userInd = users.findIndex((user) => user.email === creds.email)
-            if(userInd > -1 && users[userInd].password === creds.pass)
-            {
-                const user = users[userInd]
-                sessionStorage.setItem("authToken", user.id) /////////////////// Need to do this with JWT
-                dispatch(setAuth())
-            }
-            else
-            {
-                alert("Wrong Password or Email or Both !")
-            }
 
-        } catch (error) {
-            alert(error)
-
-        } finally {
-            setCreds({ email: "", pass: "" })
-        }
-    }
+    const {creds, handleInputs, handleLogin} = useLogin()
 
     return (
         <>

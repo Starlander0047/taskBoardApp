@@ -1,32 +1,9 @@
-import { useState } from "react"
-import { useDispatch } from "react-redux"
-import { addUser } from "../../redux/taskRelated/tasks"
+import useSignup from "../../customHooks/useSignup"
+
 
 function Signup() {
-    const [creds, setCreds] = useState({ userName:"", email: "", pass: "", confPass: "" })
-    const dispatch = useDispatch()
-    const handleInputs = (e) => setCreds({ ...creds, [e.target.name]: e.target.value })
-    const handleSignup = () => {
-        try {
-            const user =
-            {
-                id: 0,
-                name: creds.userName,
-                email: creds.email,
-                password: creds.pass,
-                tasks: []
-            }
-            dispatch(addUser(user))
-            window.location.reload(true); // (true)Reloads the page from the server (ignoring the cache).
-
-        } catch (error) {
-            alert(error)
-        } finally{
-            setCreds({ userName:"", email: "", pass: "", confPass: "" })
-        }
-
-
-    }
+    
+    const { modalCloseRef, creds, handleInputs, handleSignup } =  useSignup()
 
     return (
         <div className="container d-flex flex-column align-items-center">
@@ -66,7 +43,7 @@ function Signup() {
                             </div>
                         </div>
                         <div className="modal-footer">
-                            <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button ref={modalCloseRef} type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         </div>
                     </div>
                 </div>

@@ -1,21 +1,10 @@
-import { useState } from "react"
-import { useDispatch } from "react-redux"
-import { addTask } from "../../redux/taskRelated/tasks";
+import useAddtask from "../../customHooks/useAddtask"
+
 
 function Addtask() {
-  const dispatch = useDispatch();
-  const [form, setForm] = useState({ title: "", value: "", status: "*New", assigned: [] })
-  const handleInputs = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  const handleSubmit = () => {
-    try {
-      dispatch(addTask(form))
+  
+  const {form, handleInputs, handleSubmit} = useAddtask()
 
-    } catch (error) {
-      console.log(error)
-    } finally {
-      setForm({ title: "", value: "", status: "*New", assigned: [] })
-    }
-  }
   return (
     <div className="container row">
       <h3>Add Task:</h3>
