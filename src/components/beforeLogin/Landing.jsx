@@ -1,5 +1,6 @@
 import Login from "./Login"
 import Signup from "./Signup"
+import '../../CSS/landing.css'
 
 
 function Landing() {
@@ -8,16 +9,20 @@ function Landing() {
 
   return (
     <div>
-      <div className="container text-center my-2" >
+
+      <div className="header" >
         <h1>Welcome to Task Board App</h1>
       </div>
-      <div className="container">
+      <div className="form container">
         <Login />
         <Signup />
       </div>
-      <div className="container">
-        I am a footer
+
+      <div className="footer">
+        <p>Mail Issues At: asad.alei0047@gmail.com</p>
+        <p id="version">version: 1.0.0 </p>
       </div>
+
     </div>
   )
 }

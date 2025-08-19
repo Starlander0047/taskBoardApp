@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteTask } from "../redux/userRelated/user";
 import { defaultTaskInd, setTaskInd } from "../redux/taskRelated/taskInd"
+import { selectUser } from '../redux/selectors/userSelectors';
 
 export default function () {
     const dispatch = useDispatch()
@@ -11,7 +12,7 @@ export default function () {
     const editModalCloseRef = useRef(null)
 
 
-    const user = useSelector(state => state.user.user)
+    const user = useSelector(selectUser)
     const tasks = user.tasks
 
     // Delete

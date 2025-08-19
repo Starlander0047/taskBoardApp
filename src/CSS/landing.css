@@ -1,0 +1,44 @@
+
+.header
+{
+    background-color: #76bbdc;
+    color: white;
+    padding: 1px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 10px;
+    margin-top: 2px;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+/* .form
+{
+    margin
+} */
+
+.footer
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #76bbdc;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+}
+.footer #version
+{
+    color: red;
+}
+.footer p
+{
+    font-weight: bold;
+}

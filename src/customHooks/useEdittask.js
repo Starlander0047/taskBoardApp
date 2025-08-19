@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { editTask } from '../redux/userRelated/user'
+import { selectTaskInd, selectUser } from '../redux/selectors/userSelectors';
 
 export default function (props) {
     
     const dispatch = useDispatch();
     const { editModalCloseRef } = props
 
-    const taskInd = useSelector(state => state.taskInd.value)
-    const user = useSelector(state => state.user.user)
+    const taskInd = useSelector(selectTaskInd)
+    const user = useSelector(selectUser)
     const task = user.tasks[taskInd]
 
     const [editForm, setEditForm] = useState({ title: task.title, value: task.value })
@@ -16,7 +17,7 @@ export default function (props) {
 
     useEffect(() => {
         setEditForm({ title: task.title, value: task.value });
-    }, [taskInd])
+    }, [taskInd], [])
 
     const handleEdit = () => {
         try {
@@ -24,7 +25,6 @@ export default function (props) {
         } catch (error) {
             console.log(error)
         } finally {
-            setEditForm({ title: "", value: "" })
             editModalCloseRef.current.click()
         }
     }

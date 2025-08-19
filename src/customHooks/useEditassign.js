@@ -1,13 +1,14 @@
 import { useDispatch, useSelector } from "react-redux";
 import { assignTask } from "../redux/userRelated/user";
+import { selectTaskInd, selectUser } from '../redux/selectors/userSelectors';
 
 export default function useEditassign(props) {
     const { editModalCloseRef } = props
     const dispatch = useDispatch()
 
-    const taskInd = useSelector(state => state.taskInd.value)
+    const taskInd = useSelector(selectTaskInd)
 
-    const user = useSelector(state => state.user.user)
+    const user = useSelector(selectUser)
     const task = user.tasks[taskInd]
     const assigned = [...task.assigned]
 
