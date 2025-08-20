@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { assignTask } from "../redux/userRelated/user";
 import { selectTaskInd, selectUser } from '../redux/selectors/userSelectors';
+import teamMembers from "../../teamMember";
 
 export default function useEditassign(props) {
     const { editModalCloseRef } = props
@@ -13,7 +14,7 @@ export default function useEditassign(props) {
     const assigned = [...task.assigned]
 
 
-    const names = ["Asad", "Umar", "Emmanuel", "Nitin", "Piyush", "Shahid"]
+    const names = teamMembers // in a separate folder '../../teamMember.js'
 
     const getAssigned = (box) => {
         if (box.status) assigned.push(box.name)
