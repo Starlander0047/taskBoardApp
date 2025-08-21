@@ -1,2 +1,2 @@
-const teamMembers = ["Asad", "Umar", "Emmanuel", "Nitin", "Piyush", "Shahid"]
+const teamMembers = Object.freeze(["Asad", "Umar", "Emmanuel", "Nitin", "Piyush", "Shahid"])
 export default teamMembers
